@@ -1,0 +1,34 @@
+name: Testing Input Variables
+
+on:
+  workflow_dispatch:
+    inputs:
+      number1:
+        description: 'First number'
+        default: '0'
+        required: true
+      number2:
+        description: 'Second number'
+        default: '0'
+        required: true
+
+jobs:
+  add_numbers:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Add numbers
+        id: addition
+        env:
+          NUM1: ${{ inputs.number1 }}
+          NUM2: ${{ inputs.number2 }}
+        run: |
+          total=$((NUM1 + NUM2))
+          echo "sum=$total" >> "$GITHUB_OUTPUT"
+
+      - name: Display sum
+        env:
+          NUM1: ${{ inputs.number1 }}
+          NUM2: ${{ inputs.number2 }}
+          TOTAL: ${{ steps.addition.outputs.sum }}
+        run: echo "The sum of $NUM1 and $NUM2 is $TOTAL"
