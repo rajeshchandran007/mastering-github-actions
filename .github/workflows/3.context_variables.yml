@@ -4,7 +4,7 @@ on:
   workflow_dispatch
 
 env:
-  cloud: google-cloud
+  cloud: aws
 
 jobs:
   test_context_variables:
