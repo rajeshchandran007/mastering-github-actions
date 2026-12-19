@@ -1,4 +1,4 @@
-name: 'Terraform'
+name: 'Caller Workflow'
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   call-workflow-passing-data:
-    uses: vishal-bulbule/github-action-demo/.github/workflows/automate-readme.yml@master
+    uses: rajeshchandran007/mastering-github-actions/.github/workflows/7.called.yaml@master
   terraform:
     name: 'Terraform'
     runs-on: ubuntu-latest
