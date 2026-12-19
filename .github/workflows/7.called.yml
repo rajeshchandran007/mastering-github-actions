@@ -1,4 +1,4 @@
-name: Generate Terraform Docs
+name: Called workflow - Generate Terraform.md
 #on:
 #  push:
 #    branches: [ "master" ]

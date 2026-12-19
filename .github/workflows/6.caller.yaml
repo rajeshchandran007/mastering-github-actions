@@ -1,9 +1,10 @@
 name: 'Caller Workflow'
 
 on:
-  push:
-    branches: [ "master" ]
-  pull_request:
+  workflow_dispatch
+  # push:
+  #   branches: [ "master" ]
+  # pull_request:
 
 permissions:
   repository-projects: write
