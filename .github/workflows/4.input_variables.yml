@@ -15,7 +15,9 @@ on:
 jobs:
   add_numbers:
     runs-on: ubuntu-latest
-
+    # 2. Expose the step output at the job level
+    outputs:
+      sum: ${{ steps.addition.outputs.sum }}
     steps:
       - name: Add numbers
         id: addition
@@ -25,10 +27,16 @@ jobs:
         run: |
           total=$((NUM1 + NUM2))
           echo "sum=$total" >> "$GITHUB_OUTPUT"
+      - name: Check the sum is greater than 10
+        if: ${{ steps.addition.outputs.sum > 10 }}
+        run: echo "The sum is greater than 10"
 
+  display_result:
+    runs-on: ubuntu-latest
+    # 3. Wait for add_numbers and read its output
+    needs: add_numbers
+    steps:
       - name: Display sum
         env:
-          NUM1: ${{ inputs.number1 }}
-          NUM2: ${{ inputs.number2 }}
-          TOTAL: ${{ steps.addition.outputs.sum }}
-        run: echo "The sum of $NUM1 and $NUM2 is $TOTAL"
+          TOTAL: ${{ needs.add_numbers.outputs.sum }} # needs is mandatory to access the output of previous job
+        run: echo "The sum is $TOTAL"
